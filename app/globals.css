@@ -439,7 +439,9 @@ select {
   flex-wrap: wrap;
 }
 
-input[type="text"] {
+input[type="text"],
+input[type="email"],
+input[type="password"] {
   flex: 1;
   min-width: 0;
   padding: 11px 14px;
@@ -449,11 +451,15 @@ input[type="text"] {
   outline: none;
 }
 
-input[type="text"]::placeholder {
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
   color: #a8b4bc;
 }
 
-input[type="text"]:focus {
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
   border-color: var(--brand);
   background: var(--surface);
   box-shadow: 0 0 0 3px rgba(78, 182, 43, 0.16);
@@ -553,4 +559,62 @@ input[type="text"]:focus {
   text-align: center;
   background: var(--surface);
   border-top: 1px solid var(--line-soft);
+}
+
+/* ─── Phase 2: operator payout queue ───────────────────────────────────── */
+
+.app.wide {
+  max-width: 760px;
+}
+
+.queue {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.history {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.history li {
+  padding: 5px 0;
+  border-top: 1px solid var(--line-soft);
+  overflow-wrap: anywhere;
+}
+
+.history a {
+  color: var(--brand-strong);
+}
+
+.track-form {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+}
+
+.track-form input {
+  flex: 1;
 }

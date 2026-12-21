@@ -1,0 +1,12 @@
+{"ts":"2026-12-21T00:33:37.458Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.start","baseUrl":"http://localhost:3000","refs":["TP-PHP-20261221-0001","TP-PHP-20261221-0002","TP-PHP-20261221-0003","TP-PHP-20261221-0004","TP-PHP-20261221-0005","TP-PHP-20261221-0006","TP-PHP-20261221-0007","TP-PHP-20261221-0008","TP-PHP-20261221-0009","TP-PHP-20261221-0010"]}
+{"ts":"2026-12-21T00:33:42.094Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.order","ref":"TP-PHP-20261221-0001","page":"consistent","consistent":true,"mismatches":[]}
+{"ts":"2026-12-21T00:33:44.501Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.order","ref":"TP-PHP-20261221-0002","page":"consistent","consistent":true,"mismatches":[]}
+{"ts":"2026-12-21T00:33:46.905Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.order","ref":"TP-PHP-20261221-0003","page":"consistent","consistent":true,"mismatches":[]}
+{"ts":"2026-12-21T00:33:49.289Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.order","ref":"TP-PHP-20261221-0004","page":"consistent","consistent":true,"mismatches":[]}
+{"ts":"2026-12-21T00:33:51.668Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.order","ref":"TP-PHP-20261221-0005","page":"consistent","consistent":true,"mismatches":[]}
+{"ts":"2026-12-21T00:33:54.039Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.order","ref":"TP-PHP-20261221-0006","page":"consistent","consistent":true,"mismatches":[]}
+{"ts":"2026-12-21T00:33:56.362Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.order","ref":"TP-PHP-20261221-0007","page":"consistent","consistent":true,"mismatches":[]}
+{"ts":"2026-12-21T00:33:58.734Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.order","ref":"TP-PHP-20261221-0008","page":"consistent","consistent":true,"mismatches":[]}
+{"ts":"2026-12-21T00:34:01.090Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.order","ref":"TP-PHP-20261221-0009","page":"consistent","consistent":true,"mismatches":[]}
+{"ts":"2026-12-21T00:34:03.468Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.order","ref":"TP-PHP-20261221-0010","page":"consistent","consistent":true,"mismatches":[]}
+{"ts":"2026-12-21T00:34:04.948Z","runId":"p2-d2-20261221T003337Z-17c0","event":"p2d2.done","headline":"10/10 consistent with the ledger · 3/3 mismatches flagged","pass":true}

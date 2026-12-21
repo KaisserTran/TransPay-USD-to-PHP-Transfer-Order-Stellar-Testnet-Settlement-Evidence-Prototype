@@ -1,0 +1,185 @@
+{
+  "deliverable": "p2-d3",
+  "runId": "p2-d3-20261221T003404Z-3924",
+  "startedAt": "2026-12-21T00:34:04.948Z",
+  "finishedAt": "2026-12-21T00:35:00.694Z",
+  "headline": "10/10 matched against the ledger · 5/5 refused",
+  "pass": true,
+  "baseUrl": "http://localhost:3000",
+  "keyPrefixes": [
+    "d44a26ee6b88",
+    "c9d7c747732e",
+    "c52f411ad5e9"
+  ],
+  "lookups": [
+    {
+      "n": 1,
+      "ref": "TP-PHP-20261221-0001",
+      "http": 200,
+      "tx": "[efc5973c…d9e4445f](https://stellar.expert/explorer/testnet/tx/efc5973cb2303cb761f4a1bee8b14c934400077052fb2df5c8d40a39d9e4445f)",
+      "memo": "TP-PHP-20261221-0001",
+      "consistent": true,
+      "payout": "paid",
+      "changes": 2,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "ref": "TP-PHP-20261221-0002",
+      "http": 200,
+      "tx": "[6b2a9c26…a791264a](https://stellar.expert/explorer/testnet/tx/6b2a9c2600b22f5bb8bf5768a4b50b9bde1b283e001de540347bfc5aa791264a)",
+      "memo": "TP-PHP-20261221-0002",
+      "consistent": true,
+      "payout": "paid",
+      "changes": 2,
+      "pass": true
+    },
+    {
+      "n": 3,
+      "ref": "TP-PHP-20261221-0003",
+      "http": 200,
+      "tx": "[3c29c59b…5c207e10](https://stellar.expert/explorer/testnet/tx/3c29c59bb1d3a918e0e7706c61cc536a2cb9f942532ae7990562daec5c207e10)",
+      "memo": "TP-PHP-20261221-0003",
+      "consistent": true,
+      "payout": "paid",
+      "changes": 2,
+      "pass": true
+    },
+    {
+      "n": 4,
+      "ref": "TP-PHP-20261221-0004",
+      "http": 200,
+      "tx": "[76b18c6f…318b908b](https://stellar.expert/explorer/testnet/tx/76b18c6f2a3a11a474fc1a84e396f71d96c982cfa9e91da3f6c9f4c8318b908b)",
+      "memo": "TP-PHP-20261221-0004",
+      "consistent": true,
+      "payout": "paid",
+      "changes": 2,
+      "pass": true
+    },
+    {
+      "n": 5,
+      "ref": "TP-PHP-20261221-0005",
+      "http": 200,
+      "tx": "[47c7215d…6b6877cc](https://stellar.expert/explorer/testnet/tx/47c7215dd60d67b1f9ed4763445771250c5ae529ff77ecd0813f37ef6b6877cc)",
+      "memo": "TP-PHP-20261221-0005",
+      "consistent": true,
+      "payout": "paid",
+      "changes": 2,
+      "pass": true
+    },
+    {
+      "n": 6,
+      "ref": "TP-PHP-20261221-0006",
+      "http": 200,
+      "tx": "[64544b50…9527f823](https://stellar.expert/explorer/testnet/tx/64544b50838eee5d1ca6067e2914db7eba630fcea8ea2e0018758d5a9527f823)",
+      "memo": "TP-PHP-20261221-0006",
+      "consistent": true,
+      "payout": "paid",
+      "changes": 2,
+      "pass": true
+    },
+    {
+      "n": 7,
+      "ref": "TP-PHP-20261221-0007",
+      "http": 200,
+      "tx": "[52be31f1…403a7c66](https://stellar.expert/explorer/testnet/tx/52be31f151cde68fbbe66b86f1ec2d949c3757e3469f43c75e0e54b0403a7c66)",
+      "memo": "TP-PHP-20261221-0007",
+      "consistent": true,
+      "payout": "failed",
+      "changes": 2,
+      "pass": true
+    },
+    {
+      "n": 8,
+      "ref": "TP-PHP-20261221-0008",
+      "http": 200,
+      "tx": "[f7f3d6f7…add1fa11](https://stellar.expert/explorer/testnet/tx/f7f3d6f7953172af209abb953bc82ed896daa6200e1e9c9c66283840add1fa11)",
+      "memo": "TP-PHP-20261221-0008",
+      "consistent": true,
+      "payout": "failed",
+      "changes": 2,
+      "pass": true
+    },
+    {
+      "n": 9,
+      "ref": "TP-PHP-20261221-0009",
+      "http": 200,
+      "tx": "[2cffb9ac…e9bdd0fa](https://stellar.expert/explorer/testnet/tx/2cffb9ac58770616c6a29cfe69b63fde462d80f23dd72911d6f3567fe9bdd0fa)",
+      "memo": "TP-PHP-20261221-0009",
+      "consistent": true,
+      "payout": "returned",
+      "changes": 2,
+      "pass": true
+    },
+    {
+      "n": 10,
+      "ref": "TP-PHP-20261221-0010",
+      "http": 200,
+      "tx": "[e4c6a375…e87dba4f](https://stellar.expert/explorer/testnet/tx/e4c6a375e2d7d3dac571e9dd941a615bfabdab37a4814bcd0c41c5ffe87dba4f)",
+      "memo": "TP-PHP-20261221-0010",
+      "consistent": true,
+      "payout": "returned",
+      "changes": 2,
+      "pass": true
+    }
+  ],
+  "refused": [
+    {
+      "n": 1,
+      "request": "no X-API-Key header",
+      "expected": "401 invalid_api_key",
+      "actual": "401 invalid_api_key",
+      "pass": true
+    },
+    {
+      "n": 2,
+      "request": "well-formed key that was never issued",
+      "expected": "401 invalid_api_key",
+      "actual": "401 invalid_api_key",
+      "pass": true
+    },
+    {
+      "n": 3,
+      "request": "key that was revoked",
+      "expected": "401 invalid_api_key",
+      "actual": "401 invalid_api_key",
+      "pass": true
+    },
+    {
+      "n": 4,
+      "request": "unknown reference ID (TP-PHP-20000101-0001)",
+      "expected": "404 order_not_found",
+      "actual": "404 order_not_found",
+      "pass": true
+    },
+    {
+      "n": 5,
+      "request": "request 61 within one minute (limit 60; 60 of the first 60 were answered normally)",
+      "expected": "429 rate_limited",
+      "actual": "429 rate_limited, Retry-After 60s",
+      "pass": true
+    }
+  ],
+  "files": [
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/TP-PHP-20261221-0001.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/TP-PHP-20261221-0002.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/TP-PHP-20261221-0003.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/TP-PHP-20261221-0004.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/TP-PHP-20261221-0005.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/TP-PHP-20261221-0006.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/TP-PHP-20261221-0007.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/TP-PHP-20261221-0008.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/TP-PHP-20261221-0009.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/TP-PHP-20261221-0010.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/refused-1.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/refused-2.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/refused-3.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/refused-4.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/responses/refused-5.json",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/p2-d3-lookups.csv",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/p2-d3-refused.csv",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/p2-d3-results.md",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/run.log.jsonl",
+    "evidence/p2-d3/p2-d3-20261221T003404Z-3924/run.json"
+  ]
+}

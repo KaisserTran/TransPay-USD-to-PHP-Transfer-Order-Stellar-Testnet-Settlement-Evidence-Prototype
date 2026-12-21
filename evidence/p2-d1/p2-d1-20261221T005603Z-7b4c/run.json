@@ -1,0 +1,179 @@
+{
+  "deliverable": "p2-d1",
+  "runId": "p2-d1-20261221T005603Z-7b4c",
+  "startedAt": "2026-12-21T00:56:03.061Z",
+  "finishedAt": "2026-12-21T00:58:59.477Z",
+  "headline": "10/10 instructions · 5/5 invalid refused · 5/5 access checks",
+  "pass": true,
+  "baseUrl": "https://transpay.notedee.space",
+  "mode": "running worker",
+  "treasury": "GDWNXXH5JZTRMFBVOUTDRMVGNGIWLU6OCHW4VVNQ4WJN6MWNFS5FSM2C",
+  "payoutAccount": "GB6KY3EPJYYDENA3HAZKGYRJHOPFKIZPJ3YXBGXQ2W5QUMWMYMTYZOK4",
+  "orders": [
+    {
+      "referenceId": "TP-PHP-20261221-0001",
+      "pass": true,
+      "final": "paid"
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0002",
+      "pass": true,
+      "final": "paid"
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0003",
+      "pass": true,
+      "final": "paid"
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0004",
+      "pass": true,
+      "final": "paid"
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0005",
+      "pass": true,
+      "final": "paid"
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0006",
+      "pass": true,
+      "final": "paid"
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0007",
+      "pass": true,
+      "final": "failed"
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0008",
+      "pass": true,
+      "final": "failed"
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0009",
+      "pass": true,
+      "final": "returned"
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0010",
+      "pass": true,
+      "final": "returned"
+    }
+  ],
+  "invalid": [
+    {
+      "n": 1,
+      "title": "order not settled (awaiting deposit)",
+      "referenceId": "TP-PHP-20261221-0011",
+      "expected": "settlement_not_confirmed",
+      "actual": "settlement_not_confirmed",
+      "unchanged": true
+    },
+    {
+      "n": 2,
+      "title": "leg not confirmed by the ledger",
+      "referenceId": "TP-PHP-20261221-0008",
+      "expected": "settlement_not_confirmed",
+      "actual": "settlement_not_confirmed",
+      "unchanged": true
+    },
+    {
+      "n": 3,
+      "title": "second instruction for the same order",
+      "referenceId": "TP-PHP-20261221-0001",
+      "expected": "duplicate_instruction",
+      "actual": "duplicate_instruction",
+      "unchanged": true
+    },
+    {
+      "n": 4,
+      "title": "leg amount differs from net USD (+0.01)",
+      "referenceId": "TP-PHP-20261221-0009",
+      "expected": "mismatched_amount",
+      "actual": "mismatched_amount",
+      "unchanged": true
+    },
+    {
+      "n": 5,
+      "title": "leg memo is another reference ID",
+      "referenceId": "TP-PHP-20261221-0010",
+      "expected": "mismatched_memo",
+      "actual": "mismatched_memo",
+      "unchanged": true
+    }
+  ],
+  "access": [
+    {
+      "check": "operator list without a session",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "check": "operator list as a sender",
+      "expected": 403,
+      "actual": 403
+    },
+    {
+      "check": "create order as an operator",
+      "expected": 403,
+      "actual": 403
+    },
+    {
+      "check": "operator moves a paid payout back to dispatched",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "check": "sender asks for a payout status move",
+      "expected": 403,
+      "actual": 403
+    }
+  ],
+  "files": [
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/09d1ab77ab37bbc631c6f7f6c8a96644002a609a4f5956eec1a1108ae28c81f9.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/09d1ab77ab37bbc631c6f7f6c8a96644002a609a4f5956eec1a1108ae28c81f9.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/20adfa4a44ad870de316bba199f11d5c43e7dc03395e05831c5964fb975261b7.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/20adfa4a44ad870de316bba199f11d5c43e7dc03395e05831c5964fb975261b7.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/b4708067bfc8b65dbfc8cf362f538b7b9e72e1b07c26c52fdbf1f8a0c6da7d4d.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/b4708067bfc8b65dbfc8cf362f538b7b9e72e1b07c26c52fdbf1f8a0c6da7d4d.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/e1c2838c7d0698adacf03434244112e6e6fa864b2de8a5d1aab6805d0580137d.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/e1c2838c7d0698adacf03434244112e6e6fa864b2de8a5d1aab6805d0580137d.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/d5ba2c7b0a0aaa987ebc2217a9ec7f1f491d0959b5fd329ea71bb8adc8c44f38.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/d5ba2c7b0a0aaa987ebc2217a9ec7f1f491d0959b5fd329ea71bb8adc8c44f38.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/ac92bd9c8d0e4bb68bdf94c39fc8d761e1db58cdc9d23426fbb0d1525082824e.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/ac92bd9c8d0e4bb68bdf94c39fc8d761e1db58cdc9d23426fbb0d1525082824e.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/1eb9b3f0e59956ae3647a0ed08c5d789b85d7fc183b52b14c4736de9f52d429a.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/1eb9b3f0e59956ae3647a0ed08c5d789b85d7fc183b52b14c4736de9f52d429a.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/ea748c7bc84be8580bd09756d36cca1b1033f373afde9f8b32764e9d26cdde77.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/ea748c7bc84be8580bd09756d36cca1b1033f373afde9f8b32764e9d26cdde77.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/97841d42157a36956a0132d04ab340189a3bf5c0f02b4185ce2b1aeebd5c53b4.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/97841d42157a36956a0132d04ab340189a3bf5c0f02b4185ce2b1aeebd5c53b4.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/fab7ee48f7e004b12b741f1c689a362e3d8a6a9a03b70bcddec24319f2c95994.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/fab7ee48f7e004b12b741f1c689a362e3d8a6a9a03b70bcddec24319f2c95994.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/870be7ecc52958241f5911e7130feb0094caa9251de09ce41625425fc3c9a977.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/870be7ecc52958241f5911e7130feb0094caa9251de09ce41625425fc3c9a977.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/14d3687da5ce3cbebcfef7aab741c6d339c113a4941c1111465e4a725055de66.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/14d3687da5ce3cbebcfef7aab741c6d339c113a4941c1111465e4a725055de66.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/5da62919781e95cd03e291ea18404bdae297b9c3b3e09715c3373b8063064282.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/5da62919781e95cd03e291ea18404bdae297b9c3b3e09715c3373b8063064282.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/1d11b198a4593c4f23fb06bf9b8932ec838d6e246bb955fd5f3821048201a393.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/1d11b198a4593c4f23fb06bf9b8932ec838d6e246bb955fd5f3821048201a393.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/7257e1abc90870695c3c7f12d83bc20953d269ac399fc6f15e72511a88b66061.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/7257e1abc90870695c3c7f12d83bc20953d269ac399fc6f15e72511a88b66061.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/068ccf0413664a31d6901371fca3b560f832a3d96be285e674f4a0533ddca7cc.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/068ccf0413664a31d6901371fca3b560f832a3d96be285e674f4a0533ddca7cc.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/6ae670df96c7b2675f4838307668ffc00efaa042ca8f5e0afa148b816012571d.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/6ae670df96c7b2675f4838307668ffc00efaa042ca8f5e0afa148b816012571d.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/0e7681dfcf9bfca2ae4b8e9a4d8514a29a6f9178825065fc13066a067c31d8f0.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/0e7681dfcf9bfca2ae4b8e9a4d8514a29a6f9178825065fc13066a067c31d8f0.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/6381799288da71584e73e49debc453701ad138968d81d5f5ba040acebac55d3d.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/6381799288da71584e73e49debc453701ad138968d81d5f5ba040acebac55d3d.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/6113726f21291c5e2bb2468824d897fb77e91bcdbee565c1926ad77f91d32c0a.horizon.json",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/tx/6113726f21291c5e2bb2468824d897fb77e91bcdbee565c1926ad77f91d32c0a.xdr",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/p2-d1-orders.csv",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/p2-d1-invalid.csv",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/p2-d1-results.md",
+    "evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/run.log.jsonl"
+  ]
+}

@@ -20,6 +20,8 @@ import {
   REFERENCE_ID_SQL_PATTERN,
   SETTLEMENT_STATUSES,
 } from '@/src/domain/types'
+import { USER_ROLES } from '@/src/auth/roles'
+import { PAYOUT_CHANGE_STATES, PAYOUT_STATUSES } from '@/src/domain/payout-types'
 
 const enumDdl = (name: string, values: readonly string[]) =>
   `DO $$ BEGIN CREATE TYPE ${name} AS ENUM (${values.map((v) => `'${v}'`).join(', ')});` +
@@ -122,6 +124,87 @@ const STATEMENTS: string[] = [
      created_at timestamptz NOT NULL DEFAULT now()
    );`,
   `CREATE INDEX IF NOT EXISTS order_events_order_id_idx ON order_events (order_id, created_at);`,
+
+  // ── Phase 2 ──
+  enumDdl('user_role', USER_ROLES),
+  enumDdl('payout_status', PAYOUT_STATUSES),
+  `CREATE TABLE IF NOT EXISTS users (
+     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+     email text NOT NULL,
+     password_hash text NOT NULL,
+     role user_role NOT NULL,
+     created_at timestamptz NOT NULL DEFAULT now(),
+     CONSTRAINT email_is_normalized CHECK (email = lower(btrim(email)))
+   );`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS users_email_key ON users (email);`,
+  `CREATE TABLE IF NOT EXISTS sessions (
+     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+     token_hash text NOT NULL,
+     user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     expires_at timestamptz NOT NULL,
+     created_at timestamptz NOT NULL DEFAULT now()
+   );`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS sessions_token_hash_key ON sessions (token_hash);`,
+  `CREATE TABLE IF NOT EXISTS rate_limit_hits (
+     key text NOT NULL,
+     window_start timestamptz NOT NULL,
+     count integer NOT NULL DEFAULT 0,
+     PRIMARY KEY (key, window_start)
+   );`,
+  `ALTER TABLE transfer_orders ADD COLUMN IF NOT EXISTS sender_user_id uuid REFERENCES users(id) ON DELETE RESTRICT;`,
+  `CREATE TABLE IF NOT EXISTS payout_instructions (
+     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+     order_id uuid NOT NULL REFERENCES transfer_orders(id) ON DELETE RESTRICT,
+     settlement_id uuid NOT NULL REFERENCES settlements(id) ON DELETE RESTRICT,
+     reference_id text NOT NULL,
+     php_amount numeric(20,2) NOT NULL,
+     locked_fx_rate numeric(20,7) NOT NULL,
+     settled_usd numeric(20,7) NOT NULL,
+     recipient_name text NOT NULL,
+     recipient_bank_name text NOT NULL,
+     recipient_bank_code text,
+     recipient_account_masked text NOT NULL,
+     status payout_status NOT NULL DEFAULT 'created',
+     created_at timestamptz NOT NULL DEFAULT now(),
+     updated_at timestamptz NOT NULL DEFAULT now(),
+     CONSTRAINT php_amount_positive CHECK (php_amount > 0),
+     CONSTRAINT payout_reference_fits_memo CHECK (octet_length(reference_id) <= ${MEMO_MAX_BYTES})
+   );`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS payout_instructions_order_id_key ON payout_instructions (order_id);`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS payout_instructions_settlement_id_key ON payout_instructions (settlement_id);`,
+  enumDdl('payout_change_state', PAYOUT_CHANGE_STATES),
+  `CREATE TABLE IF NOT EXISTS payout_status_changes (
+     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+     instruction_id uuid NOT NULL REFERENCES payout_instructions(id) ON DELETE RESTRICT,
+     from_status payout_status NOT NULL,
+     to_status payout_status NOT NULL,
+     memo text NOT NULL,
+     actor text NOT NULL,
+     note text,
+     state payout_change_state NOT NULL DEFAULT 'requested',
+     tx_hash text,
+     signed_xdr text,
+     source_account text,
+     ledger_seq integer,
+     horizon_response jsonb,
+     failure_reason text,
+     created_at timestamptz NOT NULL DEFAULT now(),
+     submitted_at timestamptz,
+     confirmed_at timestamptz,
+     CONSTRAINT payout_change_memo_fits CHECK (octet_length(memo) <= ${MEMO_MAX_BYTES}),
+     CONSTRAINT payout_change_hash_when_sent CHECK (state = 'requested' or state = 'failed' or (tx_hash is not null and signed_xdr is not null))
+   );`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS payout_status_changes_tx_hash_key ON payout_status_changes (tx_hash);`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS payout_status_changes_open_key ON payout_status_changes (instruction_id) WHERE state in ('requested', 'submitted');`,
+  `CREATE TABLE IF NOT EXISTS partner_api_keys (
+     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+     partner_name text NOT NULL,
+     key_prefix text NOT NULL,
+     key_hash text NOT NULL,
+     created_at timestamptz NOT NULL DEFAULT now(),
+     revoked_at timestamptz
+   );`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS partner_api_keys_prefix_key ON partner_api_keys (key_prefix);`,
 ]
 
 let ready: Promise<void> | null = null

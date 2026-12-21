@@ -1,0 +1,6 @@
+#,Request,Expected,Actual,Response,Result
+1,no X-API-Key header,401 invalid_api_key,401 invalid_api_key,[refused-1.json](responses/refused-1.json),PASS
+2,well-formed key that was never issued,401 invalid_api_key,401 invalid_api_key,[refused-2.json](responses/refused-2.json),PASS
+3,key that was revoked,401 invalid_api_key,401 invalid_api_key,[refused-3.json](responses/refused-3.json),PASS
+4,unknown reference ID (TP-PHP-20000101-0001),404 order_not_found,404 order_not_found,[refused-4.json](responses/refused-4.json),PASS
+5,request 61 within one minute (limit 60; 60 of the first 60 were answered normally),429 rate_limited,"429 rate_limited, Retry-After 51s",[refused-5.json](responses/refused-5.json),PASS

@@ -1,0 +1,12 @@
+{"ts":"2026-12-21T00:34:04.956Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.start","baseUrl":"http://localhost:3000","keyPrefix":"d44a26ee6b88","refs":["TP-PHP-20261221-0001","TP-PHP-20261221-0002","TP-PHP-20261221-0003","TP-PHP-20261221-0004","TP-PHP-20261221-0005","TP-PHP-20261221-0006","TP-PHP-20261221-0007","TP-PHP-20261221-0008","TP-PHP-20261221-0009","TP-PHP-20261221-0010"]}
+{"ts":"2026-12-21T00:34:06.094Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.lookup","ref":"TP-PHP-20261221-0001","http":200,"pass":true}
+{"ts":"2026-12-21T00:34:07.286Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.lookup","ref":"TP-PHP-20261221-0002","http":200,"pass":true}
+{"ts":"2026-12-21T00:34:08.412Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.lookup","ref":"TP-PHP-20261221-0003","http":200,"pass":true}
+{"ts":"2026-12-21T00:34:09.630Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.lookup","ref":"TP-PHP-20261221-0004","http":200,"pass":true}
+{"ts":"2026-12-21T00:34:10.754Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.lookup","ref":"TP-PHP-20261221-0005","http":200,"pass":true}
+{"ts":"2026-12-21T00:34:11.887Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.lookup","ref":"TP-PHP-20261221-0006","http":200,"pass":true}
+{"ts":"2026-12-21T00:34:13.055Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.lookup","ref":"TP-PHP-20261221-0007","http":200,"pass":true}
+{"ts":"2026-12-21T00:34:15.054Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.lookup","ref":"TP-PHP-20261221-0008","http":200,"pass":true}
+{"ts":"2026-12-21T00:34:17.145Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.lookup","ref":"TP-PHP-20261221-0009","http":200,"pass":true}
+{"ts":"2026-12-21T00:34:19.057Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.lookup","ref":"TP-PHP-20261221-0010","http":200,"pass":true}
+{"ts":"2026-12-21T00:35:00.694Z","runId":"p2-d3-20261221T003404Z-3924","event":"p2d3.done","headline":"10/10 matched against the ledger · 5/5 refused","pass":true}

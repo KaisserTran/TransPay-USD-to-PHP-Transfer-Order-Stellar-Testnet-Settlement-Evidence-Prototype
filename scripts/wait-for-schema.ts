@@ -29,7 +29,11 @@ let attempt = 0
 while (Date.now() < deadline) {
   attempt++
   try {
-    const [row] = await sql`select to_regclass('public.transfer_orders') is not null as ready`
+    // Checks the NEWEST table too: on an existing deploy transfer_orders is already
+    // there, and the worker must still wait for the Phase 2 migration to land.
+    const [row] = await sql`select (to_regclass('public.transfer_orders') is not null
+      and to_regclass('public.payout_instructions') is not null
+      and to_regclass('public.payout_status_changes') is not null) as ready`
     if (row?.ready) {
       console.log(`wait-for-schema: schema ready after ${attempt} attempt(s)`)
       await sql.end()

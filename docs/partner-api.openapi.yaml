@@ -1,0 +1,230 @@
+openapi: 3.1.0
+info:
+  title: TransPay Partner Lookup API
+  version: 1.0.0
+  summary: Read-only lookup of a TransPay transfer by reference ID.
+  description: |
+    Lets a payout partner look up one transfer by its reference ID and see the
+    order, the settlement transaction on Stellar testnet, the result of
+    checking that transaction against the ledger, and the payout instruction
+    status.
+
+    The API is read-only. Nothing a partner sends can change an order.
+
+    Keys are issued per partner with `pnpm partner:key --issue "<name>"` and
+    revoked with `pnpm partner:key --revoke <prefix>`.
+
+    Checks run in this order: API key, rate limit, reference format, lookup.
+    A request without a valid key learns nothing about any reference ID.
+
+    Prototype notes:
+    - Stellar testnet only. The PHP payout is simulated.
+    - The reference ID is the memo of the settlement transaction.
+    - Recipient name, bank and account number are never returned.
+servers:
+  - url: http://localhost:3000
+    description: Local development
+security:
+  - ApiKey: []
+paths:
+  /api/partner/v1/orders/{referenceId}:
+    get:
+      operationId: getOrderByReference
+      summary: Look up one transfer by reference ID
+      parameters:
+        - name: referenceId
+          in: path
+          required: true
+          description: The transfer's reference ID, as printed on the receipt and carried in the memo.
+          schema:
+            type: string
+            pattern: '^TP-(PHP|VND)-[0-9]{8}-[0-9]{4}$'
+            example: TP-PHP-20261221-0001
+      responses:
+        '200':
+          description: The transfer was found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderLookup'
+        '400':
+          description: The reference ID is not in the expected format.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: { error: invalid_reference, message: The reference ID is not valid. }
+        '401':
+          description: The X-API-Key header is missing, malformed, unknown or revoked. All four get the same answer.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: { error: invalid_api_key, message: A valid API key is required. }
+        '404':
+          description: No transfer has this reference ID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: { error: order_not_found, message: No transfer was found for this reference ID. }
+        '429':
+          description: This key has used up its requests for the current window.
+          headers:
+            Retry-After:
+              description: Seconds until the window resets.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: { error: rate_limited, message: Too many requests. Please wait and try again. }
+        '500':
+          description: Unexpected server error. The body never carries internal details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: |
+        Format `tpk_<12 hex prefix>_<43 char secret>`. Issued per partner and
+        shown once; the server stores only a SHA-256 hash. Rate limit: 60
+        requests per minute per key by default (RATE_LIMIT_PARTNER_PER_MIN).
+  schemas:
+    Decimal:
+      type: string
+      description: A decimal number as a string. Never a float, so it matches the ledger exactly.
+      pattern: '^[0-9]+(\.[0-9]+)?$'
+    NullableDecimal:
+      oneOf:
+        - type: 'null'
+        - $ref: '#/components/schemas/Decimal'
+    Timestamp:
+      type: string
+      format: date-time
+    OrderStatus:
+      type: string
+      enum: [draft, quoted, confirmed, recipient_added, awaiting_deposit, settlement_ready, settling, settled, rejected, expired]
+    PayoutStatus:
+      type: string
+      enum: [created, dispatched, paid, failed, returned]
+    OrderLookup:
+      type: object
+      required: [referenceId, status, quote, settlement, ledgerCheck, payout]
+      properties:
+        referenceId:
+          type: string
+          example: TP-PHP-20261221-0001
+        status:
+          $ref: '#/components/schemas/OrderStatus'
+        rejectReason:
+          type: [string, 'null']
+        quote:
+          type: object
+          required: [usdAmount, feeUsd, netUsd, fxRate, phpEstimate]
+          properties:
+            usdAmount: { $ref: '#/components/schemas/Decimal' }
+            feeUsd: { $ref: '#/components/schemas/NullableDecimal' }
+            netUsd:
+              allOf: [{ $ref: '#/components/schemas/NullableDecimal' }]
+              description: usdAmount minus feeUsd. This is the amount sent on the ledger.
+            fxRate: { $ref: '#/components/schemas/NullableDecimal' }
+            phpEstimate: { $ref: '#/components/schemas/NullableDecimal' }
+        settlement:
+          description: The settlement transaction, or null before one exists.
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [txHash, status, memo, amount, assetCode]
+              properties:
+                txHash: { type: string, pattern: '^[0-9a-f]{64}$' }
+                status: { type: string, enum: [submitted, confirmed, failed] }
+                memo: { type: string, description: Must equal referenceId. }
+                amount: { $ref: '#/components/schemas/Decimal' }
+                assetCode: { type: string, example: USDC }
+                ledgerSeq: { type: [integer, 'null'] }
+                confirmedAt: { oneOf: [{ type: 'null' }, { $ref: '#/components/schemas/Timestamp' }] }
+                explorerUrl: { type: string, format: uri }
+        ledgerCheck:
+          $ref: '#/components/schemas/LedgerCheck'
+        payout:
+          description: The simulated PHP payout instruction, or null before the settlement is confirmed.
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [status, phpAmount, changes]
+              properties:
+                status: { $ref: '#/components/schemas/PayoutStatus' }
+                phpAmount: { $ref: '#/components/schemas/Decimal' }
+                updatedAt: { $ref: '#/components/schemas/Timestamp' }
+                changes:
+                  type: array
+                  description: Status changes confirmed on the ledger, oldest first.
+                  items:
+                    type: object
+                    required: [from, to, memo, txHash, explorerUrl]
+                    properties:
+                      from: { $ref: '#/components/schemas/PayoutStatus' }
+                      to: { $ref: '#/components/schemas/PayoutStatus' }
+                      memo: { type: string, example: TP-PHP-20261221-0001 DISP }
+                      txHash: { type: string, pattern: '^[0-9a-f]{64}$' }
+                      ledgerSeq: { type: [integer, 'null'] }
+                      confirmedAt: { $ref: '#/components/schemas/Timestamp' }
+                      explorerUrl: { type: string, format: uri }
+    LedgerCheck:
+      type: object
+      description: |
+        The settlement transaction as read from Horizon at request time,
+        compared with the order, plus every confirmed payout status
+        transaction. `consistent` is true only when every check passes. The
+        same check backs the public tracking page. A network problem gives
+        `checked: false` with `note: horizon_unreachable`, never a mismatch.
+      required: [checked, consistent, mismatches, statusTxs, note, checkedAt]
+      properties:
+        checked:
+          type: boolean
+          description: False when there is no settlement yet or Horizon could not be reached.
+        consistent:
+          type: boolean
+        txSuccessful: { type: [boolean, 'null'] }
+        memoOnLedger: { type: [string, 'null'] }
+        amountOnLedger: { $ref: '#/components/schemas/NullableDecimal' }
+        ledgerSeq: { type: [integer, 'null'] }
+        closedAt: { oneOf: [{ type: 'null' }, { $ref: '#/components/schemas/Timestamp' }] }
+        mismatches:
+          type: array
+          items:
+            type: string
+            enum: [tx_not_found, tx_failed, memo_mismatch, amount_mismatch, asset_mismatch, destination_mismatch, status_tx_mismatch]
+        statusTxs:
+          type: array
+          description: One entry per confirmed payout status transaction.
+          items:
+            type: object
+            required: [memo, txHash, found, memoOnLedger, matches]
+            properties:
+              memo: { type: string }
+              txHash: { type: string, pattern: '^[0-9a-f]{64}$' }
+              found: { type: boolean }
+              memoOnLedger: { type: [string, 'null'] }
+              matches: { type: boolean }
+        note:
+          type: [string, 'null']
+          enum: [no_settlement, horizon_unreachable, null]
+        checkedAt: { $ref: '#/components/schemas/Timestamp' }
+    Error:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          description: Stable machine-readable code.
+        message:
+          type: string
+          description: A fixed, safe sentence. Never contains internal IDs.

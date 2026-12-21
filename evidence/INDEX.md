@@ -8,11 +8,20 @@ numbers with a fresh, self-consistent set.
 
 - **D1 — transfer orders:** [`evidence/d1/d1-20260903T140328Z-bdfe/d1-orders.md`](d1/d1-20260903T140328Z-bdfe/d1-orders.md) — 10/10 pass (via HTTP API)
 - **D2 — settlements:** [`evidence/d2/d2-20260903T140339Z-9eb3/d2-summary.md`](d2/d2-20260903T140339Z-9eb3/d2-summary.md) — positive 10/10 · negative 5/5 · ledger reconciliation exact
+- **Phase 2 D1 — payout instructions:** [`evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/p2-d1-results.md`](p2-d1/p2-d1-20261221T005603Z-7b4c/p2-d1-results.md) — 10/10 instructions · 5/5 invalid refused · 5/5 access checks
+- **Phase 2 D2 — tracking page vs ledger:** [`evidence/p2-d2/p2-d2-20261221T010003Z-a745/p2-d2-results.md`](p2-d2/p2-d2-20261221T010003Z-a745/p2-d2-results.md) — 10/10 consistent with the ledger · 3/3 mismatches flagged
+- **Phase 2 D3 — partner lookup API:** [`evidence/p2-d3/p2-d3-20261221T010045Z-05d4/p2-d3-results.md`](p2-d3/p2-d3-20261221T010045Z-05d4/p2-d3-results.md) — 10/10 matched against the ledger · 5/5 refused
 
 ## Every run
 
 | Deliverable | Run ID | Finished (UTC) | Result | Overall | Folder |
 | --- | --- | --- | --- | --- | --- |
+| P2-D3 | p2-d3-20261221T010045Z-05d4 | 2026-12-21 01:01:09Z | 10/10 matched against the ledger · 5/5 refused | PASS | `evidence/p2-d3/p2-d3-20261221T010045Z-05d4/` |
+| P2-D2 | p2-d2-20261221T010003Z-a745 | 2026-12-21 01:00:45Z | 10/10 consistent with the ledger · 3/3 mismatches flagged | PASS | `evidence/p2-d2/p2-d2-20261221T010003Z-a745/` |
+| P2-D1 | p2-d1-20261221T005603Z-7b4c | 2026-12-21 00:58:59Z | 10/10 instructions · 5/5 invalid refused · 5/5 access checks | PASS | `evidence/p2-d1/p2-d1-20261221T005603Z-7b4c/` |
+| P2-D3 | p2-d3-20261221T003404Z-3924 | 2026-12-21 00:35:00Z | 10/10 matched against the ledger · 5/5 refused | PASS | `evidence/p2-d3/p2-d3-20261221T003404Z-3924/` |
+| P2-D2 | p2-d2-20261221T003337Z-17c0 | 2026-12-21 00:34:04Z | 10/10 consistent with the ledger · 3/3 mismatches flagged | PASS | `evidence/p2-d2/p2-d2-20261221T003337Z-17c0/` |
+| P2-D1 | p2-d1-20261221T001751Z-e09d | 2026-12-21 00:20:22Z | 10/10 instructions · 5/5 invalid refused · 5/5 access checks | PASS | `evidence/p2-d1/p2-d1-20261221T001751Z-e09d/` |
 | D2 | d2-20260903T140339Z-9eb3 | 2026-09-03 14:07:38Z | positive 10/10 · negative 5/5 · ledger reconciliation exact | PASS | `evidence/d2/d2-20260903T140339Z-9eb3/` |
 | D1 | d1-20260903T140328Z-bdfe | 2026-09-03 14:03:29Z | 10/10 pass (via HTTP API) | PASS | `evidence/d1/d1-20260903T140328Z-bdfe/` |
 

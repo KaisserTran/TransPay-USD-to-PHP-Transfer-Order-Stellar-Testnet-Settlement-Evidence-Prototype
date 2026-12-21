@@ -1,0 +1,37 @@
+{"ts":"2026-12-21T00:56:03.063Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.start","baseUrl":"https://transpay.notedee.space","mode":"running worker","treasury":null,"payout":null,"treasuryBalance":null}
+{"ts":"2026-12-21T00:56:04.633Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.order_ready","referenceId":"TP-PHP-20261221-0001","usd":"12.50"}
+{"ts":"2026-12-21T00:56:05.200Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.order_ready","referenceId":"TP-PHP-20261221-0002","usd":"15.00"}
+{"ts":"2026-12-21T00:56:05.774Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.order_ready","referenceId":"TP-PHP-20261221-0003","usd":"18.75"}
+{"ts":"2026-12-21T00:56:06.411Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.order_ready","referenceId":"TP-PHP-20261221-0004","usd":"20.00"}
+{"ts":"2026-12-21T00:56:07.048Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.order_ready","referenceId":"TP-PHP-20261221-0005","usd":"22.40"}
+{"ts":"2026-12-21T00:56:07.590Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.order_ready","referenceId":"TP-PHP-20261221-0006","usd":"25.00"}
+{"ts":"2026-12-21T00:56:08.187Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.order_ready","referenceId":"TP-PHP-20261221-0007","usd":"27.50"}
+{"ts":"2026-12-21T00:56:08.773Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.order_ready","referenceId":"TP-PHP-20261221-0008","usd":"30.00"}
+{"ts":"2026-12-21T00:56:09.299Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.order_ready","referenceId":"TP-PHP-20261221-0009","usd":"33.33"}
+{"ts":"2026-12-21T00:56:09.849Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.order_ready","referenceId":"TP-PHP-20261221-0010","usd":"36.00"}
+{"ts":"2026-12-21T00:57:04.134Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.settled_by_worker","treasury":"GDWNXXH5JZTRMFBVOUTDRMVGNGIWLU6OCHW4VVNQ4WJN6MWNFS5FSM2C","payout":"GB6KY3EPJYYDENA3HAZKGYRJHOPFKIZPJ3YXBGXQ2W5QUMWMYMTYZOK4","treasuryBalance":null}
+{"ts":"2026-12-21T00:57:05.045Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0001","to":"dispatched","http":202}
+{"ts":"2026-12-21T00:57:05.168Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0002","to":"dispatched","http":202}
+{"ts":"2026-12-21T00:57:05.286Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0003","to":"dispatched","http":202}
+{"ts":"2026-12-21T00:57:05.407Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0004","to":"dispatched","http":202}
+{"ts":"2026-12-21T00:57:05.529Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0005","to":"dispatched","http":202}
+{"ts":"2026-12-21T00:57:05.663Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0006","to":"dispatched","http":202}
+{"ts":"2026-12-21T00:57:05.792Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0007","to":"dispatched","http":202}
+{"ts":"2026-12-21T00:57:05.908Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0008","to":"dispatched","http":202}
+{"ts":"2026-12-21T00:57:06.014Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0009","to":"dispatched","http":202}
+{"ts":"2026-12-21T00:57:06.122Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0010","to":"dispatched","http":202}
+{"ts":"2026-12-21T00:57:57.264Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.anchored_by_worker","to":"dispatched"}
+{"ts":"2026-12-21T00:57:57.457Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0001","to":"paid","http":202}
+{"ts":"2026-12-21T00:57:57.652Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0002","to":"paid","http":202}
+{"ts":"2026-12-21T00:57:57.761Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0003","to":"paid","http":202}
+{"ts":"2026-12-21T00:57:57.869Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0004","to":"paid","http":202}
+{"ts":"2026-12-21T00:57:57.987Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0005","to":"paid","http":202}
+{"ts":"2026-12-21T00:57:58.101Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0006","to":"paid","http":202}
+{"ts":"2026-12-21T00:58:28.162Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.anchored_by_worker","to":"paid"}
+{"ts":"2026-12-21T00:58:28.379Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0007","to":"failed","http":202}
+{"ts":"2026-12-21T00:58:28.555Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0008","to":"failed","http":202}
+{"ts":"2026-12-21T00:58:43.588Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.anchored_by_worker","to":"failed"}
+{"ts":"2026-12-21T00:58:43.803Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0009","to":"returned","http":202}
+{"ts":"2026-12-21T00:58:44.015Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.move_requested","referenceId":"TP-PHP-20261221-0010","to":"returned","http":202}
+{"ts":"2026-12-21T00:58:59.054Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.anchored_by_worker","to":"returned"}
+{"ts":"2026-12-21T00:58:59.479Z","runId":"p2-d1-20261221T005603Z-7b4c","event":"p2d1.done","headline":"10/10 instructions · 5/5 invalid refused · 5/5 access checks","pass":true,"dir":"evidence/p2-d1/p2-d1-20261221T005603Z-7b4c"}

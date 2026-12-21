@@ -6,6 +6,7 @@
  * 409 quote_expired.
  */
 import { confirmQuote } from '@/src/domain/orders'
+import { requireUser } from '@/app/_lib/auth'
 import { handle } from '@/app/_lib/http'
 import { requireOrderByToken, toPublicOrder } from '@/app/_lib/orders'
 import { accessTokenSchema } from '@/app/_lib/schemas'
@@ -14,10 +15,11 @@ import type { OrderResponse } from '@/app/_lib/types'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-export async function POST(_req: Request, ctx: { params: Promise<{ token: string }> }) {
+export async function POST(req: Request, ctx: { params: Promise<{ token: string }> }) {
   return handle<OrderResponse>(async () => {
     const { token } = await ctx.params
-    const order = await requireOrderByToken(accessTokenSchema.parse(token))
+    const user = await requireUser(req, 'sender')
+    const order = await requireOrderByToken(accessTokenSchema.parse(token), user)
     return { order: await toPublicOrder(await confirmQuote(order.id)) }
   })
 }

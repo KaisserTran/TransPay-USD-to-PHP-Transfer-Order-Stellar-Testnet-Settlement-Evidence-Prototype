@@ -36,6 +36,11 @@ import type { StellarPort } from './ports'
 import { recoverPending } from './recover'
 import { listCandidateOrders, settleOnce } from './settle'
 import type { SettleOutcome } from './settle'
+import { pruneRateLimits } from '@/src/auth/rate-limit'
+import { expireStaleQuotes } from '@/src/domain/expiry'
+import { createMissingPayoutInstructions } from '@/src/domain/payouts'
+import { anchorPayoutChanges, livePayoutAnchorPort } from './payout-anchor'
+import type { PayoutAnchorPort } from './payout-anchor'
 
 export interface WorkerDeps {
   db?: Db
@@ -49,6 +54,12 @@ export interface WorkerDeps {
   /** Filter reference_id (SQL LIKE) — tests use it to isolate their namespace. */
   referenceLike?: string
   limit?: number
+  /**
+   * Port for payout status transactions. Omitted ⇒ no status tx is sent. Only
+   * `main()` passes the live one, and only when CORRIDOR_PAYOUT_SECRET is set,
+   * so a test can never reach the real network through this path.
+   */
+  payoutPort?: PayoutAnchorPort
 }
 
 export interface RunOnceReport {
@@ -112,6 +123,56 @@ export async function runOnce(deps: WorkerDeps = {}): Promise<RunOnceReport> {
   return { picked: orders.length, outcomes }
 }
 
+// ─── Housekeeping (Phase 2) ────────────────────────────────────────────────
+
+/**
+ * DB-only chores run after each settlement pass: expire abandoned quotes,
+ * create the payout instruction for each newly settled order, prune old
+ * rate-limit windows. None of it signs or submits anything, so it takes no
+ * treasury lock. A failure here is logged and never stops settlement.
+ */
+export async function housekeeping(deps: Pick<WorkerDeps, 'db' | 'logger' | 'now'> = {}): Promise<void> {
+  const logger = deps.logger ?? consoleLogger
+  const now = new Date(deps.now ? deps.now() : Date.now())
+  try {
+    const swept = await expireStaleQuotes({ db: deps.db, now })
+    if (swept.expired.length > 0) logger.info('worker.quotes_expired', { referenceIds: swept.expired })
+
+    const payouts = await createMissingPayoutInstructions({ db: deps.db })
+    if (payouts.created.length > 0) logger.info('worker.payouts_created', { referenceIds: payouts.created })
+    for (const r of payouts.rejected) logger.warn('worker.payout_rejected', r)
+
+    await pruneRateLimits(now, deps.db)
+  } catch (err) {
+    logger.error('worker.housekeeping_failed', { err })
+  }
+}
+
+/**
+ * Puts requested payout status changes on the ledger (see payout-anchor.ts).
+ * Runs after settlement, under its own lock on the payout account. A failure
+ * is logged and never stops settlement.
+ */
+export async function anchorPayouts(deps: WorkerDeps): Promise<void> {
+  if (!deps.payoutPort) return
+  const logger = deps.logger ?? consoleLogger
+  try {
+    const outcomes = await anchorPayoutChanges({
+      db: deps.db,
+      port: deps.payoutPort,
+      logger,
+      signal: deps.signal,
+      now: deps.now,
+      referenceLike: deps.referenceLike,
+    })
+    for (const o of outcomes) {
+      if (o.kind === 'failed') logger.warn('worker.payout_change_failed', { ...o })
+    }
+  } catch (err) {
+    logger.error('worker.payout_anchor_failed', { err })
+  }
+}
+
 // ─── The real loop ─────────────────────────────────────────────────────────
 
 const sleep = (ms: number, signal?: AbortSignal) =>
@@ -172,6 +233,9 @@ export async function runLoop(options: LoopOptions = {}): Promise<void> {
       })
     }
 
+    await housekeeping(options)
+    await anchorPayouts(options)
+
     // Stop RIGHT after the last order is done — no extra sleep tick.
     if (options.shouldStop?.()) {
       logger.info('worker.stopping', { iteration })
@@ -215,10 +279,16 @@ async function main(): Promise<void> {
     pid: process.pid,
   })
 
+  const payoutPort = process.env.CORRIDOR_PAYOUT_SECRET?.trim() ? livePayoutAnchorPort : undefined
+  if (!payoutPort) {
+    logger.warn('worker.payout_anchor_disabled', { note: 'CORRIDOR_PAYOUT_SECRET is not set, payout status changes stay pending' })
+  }
+
   try {
     await runLoop({
       logger,
       stellar: liveStellarPort,
+      payoutPort,
       signal: forceAbort.signal,
       shouldStop: () => stopping,
     })

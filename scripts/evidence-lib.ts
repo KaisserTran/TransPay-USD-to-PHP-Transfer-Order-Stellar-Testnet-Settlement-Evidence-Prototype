@@ -243,7 +243,7 @@ export function csvText<R>(cols: readonly Column<R>[], rows: readonly R[]): stri
 export const REPO_ROOT = resolve(process.cwd())
 export const EVIDENCE_ROOT = join(REPO_ROOT, 'evidence')
 
-export type Deliverable = 'd1' | 'd2'
+export type Deliverable = 'd1' | 'd2' | 'p2-d1' | 'p2-d2' | 'p2-d3'
 
 /** `d1-20260903T044212Z-9f3a` — sortable, collision-free, no DB needed. */
 export function newRunId(deliverable: Deliverable, now: Date = new Date()): string {
@@ -278,6 +278,9 @@ export class EvidenceRun {
     // leak out.
     const treasury = process.env.CORRIDOR_TREASURY_SECRET?.trim()
     if (treasury) this.forbidden.add(treasury)
+    // Phase 2: the payout account signs the payout status transactions.
+    const payout = process.env.CORRIDOR_PAYOUT_SECRET?.trim()
+    if (payout) this.forbidden.add(payout)
   }
 
   /** Register a secret string (access token) so every write scans for it. */
@@ -373,7 +376,7 @@ export interface RunManifest {
  */
 export function rebuildIndex(): string {
   const runs: RunManifest[] = []
-  for (const deliverable of ['d1', 'd2'] as const) {
+  for (const deliverable of ['d1', 'd2', 'p2-d1', 'p2-d2', 'p2-d3'] as const) {
     const base = join(EVIDENCE_ROOT, deliverable)
     if (!existsSync(base)) continue
     for (const entry of readdirSync(base)) {
@@ -400,6 +403,9 @@ export function rebuildIndex(): string {
   const newest = (d: Deliverable) => runs.find((r) => r.deliverable === d)
   const d1 = newest('d1')
   const d2 = newest('d2')
+  const p2d1 = newest('p2-d1')
+  const p2d2 = newest('p2-d2')
+  const p2d3 = newest('p2-d3')
 
   const body = [
     '# TransPay — evidence index',
@@ -416,6 +422,15 @@ export function rebuildIndex(): string {
     d2
       ? `- **D2 — settlements:** [\`evidence/d2/${d2.runId}/d2-summary.md\`](d2/${d2.runId}/d2-summary.md) — ${d2.headline}`
       : '- **D2 — settlements:** no run yet. Run `pnpm evidence:d2`.',
+    p2d1
+      ? `- **Phase 2 D1 — payout instructions:** [\`evidence/p2-d1/${p2d1.runId}/p2-d1-results.md\`](p2-d1/${p2d1.runId}/p2-d1-results.md) — ${p2d1.headline}`
+      : '- **Phase 2 D1 — payout instructions:** no run yet. Run `pnpm evidence:p2-d1`.',
+    p2d2
+      ? `- **Phase 2 D2 — tracking page vs ledger:** [\`evidence/p2-d2/${p2d2.runId}/p2-d2-results.md\`](p2-d2/${p2d2.runId}/p2-d2-results.md) — ${p2d2.headline}`
+      : '- **Phase 2 D2 — tracking page vs ledger:** no run yet. Run `pnpm evidence:p2-d2d3`.',
+    p2d3
+      ? `- **Phase 2 D3 — partner lookup API:** [\`evidence/p2-d3/${p2d3.runId}/p2-d3-results.md\`](p2-d3/${p2d3.runId}/p2-d3-results.md) — ${p2d3.headline}`
+      : '- **Phase 2 D3 — partner lookup API:** no run yet. Run `pnpm evidence:p2-d2d3`.',
     '',
     '## Every run',
     '',

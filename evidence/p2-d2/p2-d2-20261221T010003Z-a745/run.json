@@ -1,0 +1,113 @@
+{
+  "deliverable": "p2-d2",
+  "runId": "p2-d2-20261221T010003Z-a745",
+  "startedAt": "2026-12-21T01:00:03.578Z",
+  "finishedAt": "2026-12-21T01:00:45.722Z",
+  "headline": "10/10 consistent with the ledger · 3/3 mismatches flagged",
+  "pass": true,
+  "baseUrl": "https://transpay.notedee.space",
+  "orders": [
+    {
+      "referenceId": "TP-PHP-20261221-0001",
+      "page": "consistent",
+      "consistent": true,
+      "pass": true
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0002",
+      "page": "consistent",
+      "consistent": true,
+      "pass": true
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0003",
+      "page": "consistent",
+      "consistent": true,
+      "pass": true
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0004",
+      "page": "consistent",
+      "consistent": true,
+      "pass": true
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0005",
+      "page": "consistent",
+      "consistent": true,
+      "pass": true
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0006",
+      "page": "consistent",
+      "consistent": true,
+      "pass": true
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0007",
+      "page": "consistent",
+      "consistent": true,
+      "pass": true
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0008",
+      "page": "consistent",
+      "consistent": true,
+      "pass": true
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0009",
+      "page": "consistent",
+      "consistent": true,
+      "pass": true
+    },
+    {
+      "referenceId": "TP-PHP-20261221-0010",
+      "page": "consistent",
+      "consistent": true,
+      "pass": true
+    }
+  ],
+  "mismatchDemos": [
+    {
+      "n": 1,
+      "title": "record says reference TP-PHP-20261221-0001, ledger memo is TP-PHP-20261221-0002",
+      "ref": "TP-PHP-20261221-0001",
+      "expected": "memo_mismatch",
+      "actual": "memo_mismatch",
+      "pass": true
+    },
+    {
+      "n": 2,
+      "title": "record says 0.01 USDC more than was paid",
+      "ref": "TP-PHP-20261221-0001",
+      "expected": "amount_mismatch",
+      "actual": "amount_mismatch",
+      "pass": true
+    },
+    {
+      "n": 3,
+      "title": "record points at a tx hash that is not on the ledger",
+      "ref": "TP-PHP-20261221-0001",
+      "expected": "tx_not_found",
+      "actual": "tx_not_found",
+      "pass": true
+    }
+  ],
+  "files": [
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/ledger-check/TP-PHP-20261221-0001.json",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/ledger-check/TP-PHP-20261221-0002.json",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/ledger-check/TP-PHP-20261221-0003.json",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/ledger-check/TP-PHP-20261221-0004.json",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/ledger-check/TP-PHP-20261221-0005.json",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/ledger-check/TP-PHP-20261221-0006.json",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/ledger-check/TP-PHP-20261221-0007.json",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/ledger-check/TP-PHP-20261221-0008.json",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/ledger-check/TP-PHP-20261221-0009.json",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/ledger-check/TP-PHP-20261221-0010.json",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/p2-d2-orders.csv",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/p2-d2-results.md",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/run.log.jsonl",
+    "evidence/p2-d2/p2-d2-20261221T010003Z-a745/run.json"
+  ]
+}

@@ -1,0 +1,12 @@
+{"ts":"2026-12-21T01:00:45.729Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.start","baseUrl":"https://transpay.notedee.space","keyPrefix":"19c2122a6496","refs":["TP-PHP-20261221-0001","TP-PHP-20261221-0002","TP-PHP-20261221-0003","TP-PHP-20261221-0004","TP-PHP-20261221-0005","TP-PHP-20261221-0006","TP-PHP-20261221-0007","TP-PHP-20261221-0008","TP-PHP-20261221-0009","TP-PHP-20261221-0010"]}
+{"ts":"2026-12-21T01:00:46.977Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.lookup","ref":"TP-PHP-20261221-0001","http":200,"pass":true}
+{"ts":"2026-12-21T01:00:48.164Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.lookup","ref":"TP-PHP-20261221-0002","http":200,"pass":true}
+{"ts":"2026-12-21T01:00:49.442Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.lookup","ref":"TP-PHP-20261221-0003","http":200,"pass":true}
+{"ts":"2026-12-21T01:00:50.758Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.lookup","ref":"TP-PHP-20261221-0004","http":200,"pass":true}
+{"ts":"2026-12-21T01:00:52.062Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.lookup","ref":"TP-PHP-20261221-0005","http":200,"pass":true}
+{"ts":"2026-12-21T01:00:53.378Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.lookup","ref":"TP-PHP-20261221-0006","http":200,"pass":true}
+{"ts":"2026-12-21T01:00:54.697Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.lookup","ref":"TP-PHP-20261221-0007","http":200,"pass":true}
+{"ts":"2026-12-21T01:00:56.000Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.lookup","ref":"TP-PHP-20261221-0008","http":200,"pass":true}
+{"ts":"2026-12-21T01:00:57.314Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.lookup","ref":"TP-PHP-20261221-0009","http":200,"pass":true}
+{"ts":"2026-12-21T01:00:58.630Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.lookup","ref":"TP-PHP-20261221-0010","http":200,"pass":true}
+{"ts":"2026-12-21T01:01:09.765Z","runId":"p2-d3-20261221T010045Z-05d4","event":"p2d3.done","headline":"10/10 matched against the ledger · 5/5 refused","pass":true}

@@ -1,0 +1,6 @@
+#,Invalid case,Reference ID,Expected refusal,Actual,Stored leg unchanged,Result
+1,order not settled (awaiting deposit),TP-PHP-20261221-0011,settlement_not_confirmed,settlement_not_confirmed,yes,PASS
+2,leg not confirmed by the ledger,TP-PHP-20261221-0008,settlement_not_confirmed,settlement_not_confirmed,yes,PASS
+3,second instruction for the same order,TP-PHP-20261221-0001,duplicate_instruction,duplicate_instruction,yes,PASS
+4,leg amount differs from net USD (+0.01),TP-PHP-20261221-0009,mismatched_amount,mismatched_amount,yes,PASS
+5,leg memo is another reference ID,TP-PHP-20261221-0010,mismatched_memo,mismatched_memo,yes,PASS

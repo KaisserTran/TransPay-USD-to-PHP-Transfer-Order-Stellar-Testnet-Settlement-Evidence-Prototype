@@ -16,6 +16,7 @@ import type { TransferOrder } from '@/src/db/repo'
 import { depositReferences } from '@/src/db/schema'
 import { fromUnits, toUnits } from '@/src/domain/money'
 import { STELLAR_DECIMALS } from '@/src/domain/types'
+import type { SessionUser } from '@/src/auth/users'
 import { HttpError, notFound } from './http'
 import type { PublicOrder, PublicSettlement } from './types'
 
@@ -42,10 +43,18 @@ function netUsd(order: TransferOrder): string | null {
   )
 }
 
-/** Look up an order by access token. A wrong token and a missing order both give 404. */
-export async function requireOrderByToken(token: string): Promise<TransferOrder> {
+/**
+ * Look up an order by access token AND check it belongs to the signed-in
+ * sender. A wrong token, a missing order and someone else's order all give the
+ * same 404, so the response never confirms that a token exists.
+ *
+ * Phase 1 orders have no owner (sender_user_id is NULL); for those the token
+ * alone still decides, as it did in Phase 1.
+ */
+export async function requireOrderByToken(token: string, user: SessionUser): Promise<TransferOrder> {
   const order = await ordersRepo.findByAccessToken(db, token)
   if (!order) throw notFound()
+  if (order.senderUserId !== null && order.senderUserId !== user.id) throw notFound()
   return order
 }
 

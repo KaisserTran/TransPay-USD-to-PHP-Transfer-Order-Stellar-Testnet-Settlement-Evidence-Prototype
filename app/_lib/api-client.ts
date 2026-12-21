@@ -8,8 +8,12 @@
 import type {
   ApiErrorBody,
   CreateOrderResponse,
+  MeResponse,
+  OperatorPayoutResponse,
+  OperatorPayoutsResponse,
   OrderResponse,
   OrderStatus,
+  PayoutStatus,
 } from './types'
 
 export class ApiError extends Error {
@@ -48,6 +52,17 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  // ── Session (Phase 2). The session cookie is httpOnly: this code never sees it. ──
+  me: () => request<MeResponse>('/api/auth/me'),
+
+  login: (email: string, password: string) =>
+    request<MeResponse>('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
+
+  signup: (email: string, password: string) =>
+    request<MeResponse>('/api/auth/signup', { method: 'POST', body: JSON.stringify({ email, password }) }),
+
+  logout: () => request<{ ok: true }>('/api/auth/logout', { method: 'POST' }),
+
   createOrder: (usdAmount: string) =>
     request<CreateOrderResponse>('/api/orders', {
       method: 'POST',
@@ -74,6 +89,15 @@ export const api = {
   // Do not send the amount: the server re-reads it from the DB.
   confirmDeposit: (token: string) =>
     request<OrderResponse>(`/api/orders/${token}/confirm-deposit`, { method: 'POST' }),
+
+  // ── Operator (Phase 2) ──
+  operatorPayouts: () => request<OperatorPayoutsResponse>('/api/operator/payouts'),
+
+  requestPayoutStatus: (id: string, to: PayoutStatus) =>
+    request<OperatorPayoutResponse>(`/api/operator/payouts/${id}/status`, {
+      method: 'POST',
+      body: JSON.stringify({ to }),
+    }),
 }
 
 /** A live status ⇒ the UI must poll until settled/rejected. */

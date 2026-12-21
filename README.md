@@ -1,10 +1,42 @@
-# TransPay — Phase 1
+# TransPay - Phase 1 and Phase 2
 
 > **Reviewers:** this is the repository for the Instawards Statement of Work
 > *"TransPay — USD to PHP Transfer Order"*, Phase 1, built by a single
 > full-stack builder. The repository is published under this name, which differs
 > from the placeholder URL printed in the submitted SOW — if you arrived from
 > that document, you are in the right place.
+
+## Phase 2 (SOW 2): payout instructions, tracking page, partner API
+
+Phase 2 builds on the Phase 1 code below. Everything it delivered is checked
+from the same index, [`evidence/INDEX.md`](evidence/INDEX.md), which links the
+newest run of each deliverable:
+
+| Deliverable | What it shows | Evidence |
+| --- | --- | --- |
+| **D1** Payout instruction, on-chain status, access control | 10 settled orders, one simulated PHP payout instruction each, every status change (dispatched, paid, failed, returned) recorded as its own testnet transaction; 5 invalid cases refused; sign-in roles and rate limits | `evidence/p2-d1/`, [`docs/SECURITY_CHECKLIST.md`](docs/SECURITY_CHECKLIST.md) |
+| **D2** Order tracking and verification page | `/track/<reference ID>` reads each order back from the ledger and says whether it matches; 10 orders checked, mismatches shown to be flagged | `evidence/p2-d2/`, [`docs/REVIEWER_2_MINUTE_CHECK.md`](docs/REVIEWER_2_MINUTE_CHECK.md) |
+| **D3** Partner order lookup API | Read-only lookup per reference ID with a per-partner key and rate limit; 10 lookups matched against the ledger, 5 invalid requests refused | `evidence/p2-d3/`, [`docs/PARTNER_API.md`](docs/PARTNER_API.md), [`docs/partner-api.openapi.yaml`](docs/partner-api.openapi.yaml) |
+
+**Check one order yourself in under 2 minutes:** follow
+[`docs/REVIEWER_2_MINUTE_CHECK.md`](docs/REVIEWER_2_MINUTE_CHECK.md).
+
+Screens in the app:
+
+- `/` chat flow for a signed-in sender (sign up on the page)
+- `/track` public tracking page, no sign-in
+- `/operator` payout queue, operator accounts only (created with `pnpm user:create --role operator`)
+
+Regenerate the Phase 2 evidence:
+
+```
+pnpm evidence:p2-d1      # spends testnet USDC; stop `pnpm worker` first, or pass --worker
+pnpm evidence:p2-d2d3    # read-only on the ledger
+```
+
+The rest of this README describes Phase 1 and is unchanged.
+
+---
 
 A remittance **prototype**: a chat-style interface that takes a USD → PHP
 transfer order through quote, confirmation and recipient capture, and then

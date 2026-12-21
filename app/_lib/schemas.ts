@@ -7,6 +7,7 @@
  * server from the DB; no schema here accepts them.
  */
 import { z } from 'zod'
+import { MIN_PASSWORD_LENGTH } from '@/src/auth/password'
 import { ACCESS_TOKEN_LENGTH } from '@/src/domain/types'
 
 // ─── Access token in the path param ────────────────────────────────────────
@@ -87,4 +88,25 @@ export const recipientSchema = z.object({
  */
 export const confirmDepositSchema = z.object({
   depositReference: z.string().trim().min(1).max(64).optional(),
+})
+
+// ─── POST /api/auth/signup, /api/auth/login (Phase 2) ──────────────────────
+
+export const credentialsSchema = z.object({
+  email: z.string().trim().toLowerCase().email('Enter a valid email address').max(254),
+  // Upper bound keeps one request from making scrypt chew on megabytes.
+  password: z.string().min(1, 'Enter your password').max(200),
+})
+
+export const signupSchema = credentialsSchema.extend({
+  password: z.string().min(MIN_PASSWORD_LENGTH, `Password must be at least ${MIN_PASSWORD_LENGTH} characters`).max(200),
+})
+
+// ─── Phase 2: operator payout actions ──────────────────────────────────────
+
+export const payoutIdSchema = z.string().uuid()
+
+export const payoutStatusChangeSchema = z.object({
+  to: z.enum(['dispatched', 'paid', 'failed', 'returned']),
+  note: z.string().trim().max(200).optional(),
 })

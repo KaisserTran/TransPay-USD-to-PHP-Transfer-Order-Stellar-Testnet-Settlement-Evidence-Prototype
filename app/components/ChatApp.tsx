@@ -21,13 +21,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError, api, isPolling } from '@/app/_lib/api-client'
 import { STATUS_LABEL, clockTime, usd } from '@/app/_lib/format'
-import type { OrderResponse, PublicOrder } from '@/app/_lib/types'
+import type { MeResponse, OrderResponse, PublicOrder } from '@/app/_lib/types'
 import { emptyRecipientDraft, useChatUi } from '@/app/store/chat-ui'
+import { AuthPanel } from './AuthPanel'
 import { Composer } from './Composer'
 import { DepositCard, QuoteCard, RecipientCard, RejectedCard, SettlementCard } from './cards'
 
 /** The TransPay "T" mark from the product deck: dark green stem, bright green flag. */
-function BrandMark() {
+export function BrandMark() {
   return (
     <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden focusable="false">
       <path fill="#3f9a22" d="M4 4h20v9h-6v23h-9V13H4z" />
@@ -173,10 +174,14 @@ export function ChatApp() {
     return () => clearInterval(id)
   }, [])
 
+  // Phase 2: every order call needs a signed-in sender. 401 here = signed out.
+  const meQuery = useQuery({ queryKey: ['me'], queryFn: api.me, retry: false })
+  const user = meQuery.data?.user ?? null
+
   const orderQuery = useQuery({
     queryKey: ['order', token],
     queryFn: () => api.getOrder(token as string),
-    enabled: Boolean(token),
+    enabled: Boolean(token) && user?.role === 'sender',
     // Poll while the order is still in flight (settlement_ready/settling) until settled/rejected.
     refetchInterval: (q) => (isPolling(q.state.data?.order.status) ? 2000 : false),
   })
@@ -199,6 +204,8 @@ export function ChatApp() {
   function onError(err: unknown) {
     if (err instanceof ApiError) {
       setUiError(err.body.message)
+      // Session expired mid-flow: drop back to the sign-in form.
+      if (err.status === 401) void qc.invalidateQueries({ queryKey: ['me'] })
       // A 409 means the client is looking at a stale status — refetch the current one.
       if (err.status === 409) void qc.invalidateQueries({ queryKey: ['order', token] })
     } else {
@@ -257,6 +264,25 @@ export function ChatApp() {
     fn()
   }
 
+  async function signedIn(data: MeResponse) {
+    // A token left by another account would 404; start clean either way.
+    resetSession()
+    qc.removeQueries({ queryKey: ['order'] })
+    qc.setQueryData(['me'], data)
+  }
+
+  async function signOut() {
+    setUiError(null)
+    try {
+      await api.logout()
+    } finally {
+      resetSession()
+      qc.removeQueries({ queryKey: ['order'] })
+      qc.removeQueries({ queryKey: ['me'] })
+      void qc.invalidateQueries({ queryKey: ['me'] })
+    }
+  }
+
   const items = useMemo(() => buildThread(order, nowMs), [order, nowMs])
 
   // Always scroll to the newest message.
@@ -302,6 +328,11 @@ export function ChatApp() {
           </div>
         </div>
         {statusPill}
+        {user ? (
+          <button className="btn ghost" type="button" onClick={() => void signOut()} title={user.email}>
+            Sign out
+          </button>
+        ) : null}
       </header>
 
       <div className="thread" ref={threadRef} role="log" aria-live="polite">
@@ -331,6 +362,19 @@ export function ChatApp() {
         ) : null}
       </div>
 
+      {!user ? (
+        <AuthPanel
+          busy={meQuery.isLoading}
+          onLogin={async (email, password) => signedIn(await api.login(email, password))}
+          onSignup={async (email, password) => signedIn(await api.signup(email, password))}
+        />
+      ) : user.role !== 'sender' ? (
+        <div className="composer">
+          <div className="composer-hint">
+            This is an operator account. Open the <a href="/operator">payout queue</a>.
+          </div>
+        </div>
+      ) : (
       <Composer
         order={order}
         busy={busy || (orderQuery.isLoading && Boolean(token))}
@@ -347,9 +391,10 @@ export function ChatApp() {
           })
         }
       />
+      )}
 
       <div className="footer-note">
-        Phase 1 demo · Stellar <strong>testnet</strong> · the rate is a fixed number, not sourced
+        Demo · Stellar <strong>testnet</strong> · the rate is a fixed number, not sourced
         from the market · every deposit step is simulated.
       </div>
     </div>

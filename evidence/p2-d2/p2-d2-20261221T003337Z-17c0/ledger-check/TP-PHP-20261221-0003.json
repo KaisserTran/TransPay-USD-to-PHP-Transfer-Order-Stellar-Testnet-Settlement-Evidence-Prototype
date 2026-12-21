@@ -1,0 +1,28 @@
+{
+  "checked": true,
+  "consistent": true,
+  "txSuccessful": true,
+  "memoOnLedger": "TP-PHP-20261221-0003",
+  "amountOnLedger": "18.5625000",
+  "ledgerSeq": 6357726,
+  "closedAt": "2026-12-21T00:18:06Z",
+  "mismatches": [],
+  "statusTxs": [
+    {
+      "memo": "TP-PHP-20261221-0003 PAID",
+      "txHash": "b316e39bf873fdd009b68936282a37ff93f376a936df939a46fde4e321e96fb4",
+      "found": true,
+      "memoOnLedger": "TP-PHP-20261221-0003 PAID",
+      "matches": true
+    },
+    {
+      "memo": "TP-PHP-20261221-0003 DISP",
+      "txHash": "e3f85860634c9c89e6e8ee5ef955fd5b6fb326bee3be287466338a456a03eb67",
+      "found": true,
+      "memoOnLedger": "TP-PHP-20261221-0003 DISP",
+      "matches": true
+    }
+  ],
+  "note": null,
+  "checkedAt": "2026-12-21T00:33:45.781Z"
+}

@@ -11,6 +11,7 @@
  * "one deposit, two orders"; the UI never sends this field.
  */
 import { confirmDeposit } from '@/src/domain/orders'
+import { requireUser } from '@/app/_lib/auth'
 import { handle, readJson } from '@/app/_lib/http'
 import { requireDepositReference, requireOrderByToken, toPublicOrder } from '@/app/_lib/orders'
 import { accessTokenSchema, confirmDepositSchema } from '@/app/_lib/schemas'
@@ -24,7 +25,8 @@ export const dynamic = 'force-dynamic'
 export async function POST(req: Request, ctx: { params: Promise<{ token: string }> }) {
   return handle<OrderResponse>(async () => {
     const { token } = await ctx.params
-    const order = await requireOrderByToken(accessTokenSchema.parse(token))
+    const user = await requireUser(req, 'sender')
+    const order = await requireOrderByToken(accessTokenSchema.parse(token), user)
     const body = confirmDepositSchema.parse(await readJson(req))
 
     const depositReference = body.depositReference ?? (await requireDepositReference(order.id))

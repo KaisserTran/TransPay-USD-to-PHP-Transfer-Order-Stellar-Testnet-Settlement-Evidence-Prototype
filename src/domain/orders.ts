@@ -86,6 +86,8 @@ export interface CreateOrderInput {
   /** Injected time so tests reproduce; defaults to now. */
   now?: Date
   actor?: string
+  /** Phase 2: the signed-in sender who owns the order. */
+  senderUserId?: string | null
 }
 
 /** draft -> quoted. Allocates reference ID, access token and quote in one tx. */
@@ -110,6 +112,7 @@ export async function createOrder(input: CreateOrderInput): Promise<TransferOrde
         phpEstimate: quote.phpEstimate,
         quotedAt: quote.quotedAt,
         quoteExpiresAt: quote.quoteExpiresAt,
+        senderUserId: input.senderUserId ?? null,
         createdAt: now,
         updatedAt: now,
       })

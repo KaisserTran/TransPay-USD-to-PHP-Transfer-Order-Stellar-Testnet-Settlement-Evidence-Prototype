@@ -22,6 +22,7 @@ import {
   OrderMismatchError,
   QuoteExpiredError,
 } from '@/src/domain/errors'
+import { PayoutChangeError } from '@/src/domain/payout-changes'
 import type { ApiErrorBody } from './types'
 
 /** Errors raised by the HTTP layer itself (404, junk input in a path param). */
@@ -30,6 +31,8 @@ export class HttpError extends Error {
     readonly status: number,
     readonly code: string,
     readonly publicMessage: string,
+    /** Extra response headers, e.g. Retry-After on a 429. */
+    readonly headers: Record<string, string> = {},
   ) {
     super(publicMessage)
     this.name = 'HttpError'
@@ -39,11 +42,27 @@ export class HttpError extends Error {
 export const notFound = () =>
   new HttpError(404, 'order_not_found', 'No transaction was found for this link.')
 
-function errorResponse(status: number, body: ApiErrorBody): NextResponse<ApiErrorBody> {
+export const unauthorized = () =>
+  new HttpError(401, 'unauthorized', 'Please sign in to continue.')
+
+/** Signed in, but with the wrong role for this action. */
+export const forbidden = () =>
+  new HttpError(403, 'forbidden', 'Your account cannot perform this action.')
+
+export const rateLimited = (retryAfterSeconds: number) =>
+  new HttpError(429, 'rate_limited', 'Too many requests. Please wait and try again.', {
+    'retry-after': String(retryAfterSeconds),
+  })
+
+function errorResponse(
+  status: number,
+  body: ApiErrorBody,
+  extraHeaders: Record<string, string> = {},
+): NextResponse<ApiErrorBody> {
   return NextResponse.json(body, {
     status,
     // The response carries data private to one order — never cache it anywhere.
-    headers: { 'cache-control': 'no-store' },
+    headers: { ...extraHeaders, 'cache-control': 'no-store' },
   })
 }
 
@@ -106,9 +125,25 @@ function mapDomainError(err: DomainError): { status: number; body: ApiErrorBody 
   }
 }
 
+/** Operator payout actions. The body never carries the instruction UUID from err.message. */
+function mapPayoutChangeError(err: PayoutChangeError): [number, ApiErrorBody] {
+  switch (err.code) {
+    case 'instruction_not_found':
+      return [404, { error: 'payout_not_found', message: 'No payout instruction was found.' }]
+    case 'change_in_flight':
+      return [409, { error: 'change_in_flight', message: 'A status change for this payout is still waiting for the ledger.' }]
+    case 'invalid_payout_transition':
+      return [409, { error: 'invalid_payout_transition', message: 'This payout cannot move to that status from its current one.' }]
+  }
+}
+
 function toResponse(err: unknown): NextResponse<ApiErrorBody> {
   if (err instanceof HttpError) {
-    return errorResponse(err.status, { error: err.code, message: err.publicMessage })
+    return errorResponse(err.status, { error: err.code, message: err.publicMessage }, err.headers)
+  }
+
+  if (err instanceof PayoutChangeError) {
+    return errorResponse(...mapPayoutChangeError(err))
   }
 
   if (err instanceof ZodError) {

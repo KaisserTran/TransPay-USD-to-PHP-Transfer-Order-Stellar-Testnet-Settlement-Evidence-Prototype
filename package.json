@@ -13,8 +13,12 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
     "stellar:bootstrap": "tsx scripts/bootstrap-accounts.ts",
+    "user:create": "tsx scripts/create-user.ts",
+    "partner:key": "tsx scripts/partner-key.ts",
     "evidence:d1": "tsx scripts/evidence-d1.ts",
     "evidence:d2": "tsx scripts/evidence-d2.ts",
+    "evidence:p2-d1": "tsx scripts/evidence-p2-d1.ts",
+    "evidence:p2-d2d3": "tsx scripts/evidence-p2-d2d3.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "start:next": "next start"
